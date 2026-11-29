@@ -21,12 +21,15 @@ int main(void)
     double subttS;
     double subttT;
     double subtte;
+    int subttte;
     double subttee;
+    int subtteee;
+    subttee = subtteee;
     double toonies;
     int TR; // toonies remainer
-    int TV;
     double loonies;
     int LR;
+    int LV;
     double Quarters;
     int QR;
     int QV;
@@ -34,8 +37,11 @@ int main(void)
     double DQ;
     double Nickels;
     double NR;
+    int NRR;
+    int NV;
     double Pennies;
     double PR;
+    int PV;
     double TTAX;
 // Tax 1 = Patty, Tax 2 = Sally, & Tax 3 = Tommy
 // subtS = Sally, subtT = Tommy
@@ -92,27 +98,58 @@ int main(void)
 
     TTAX = TAX1 + TAX2 + TAX3;
 // -------------------------------
-// COINS: 
-
-    toonies = subtte / 2 + .755;
-    TV = toonies * 2;
-    TR = subtte - TV;
+// COINS (Not including tax): 
+    toonies = subttte % 2;
+    TR = subtte - toonies;
+// ------------------
+    subttte = subtte;
 // -------------------------------
-    loonies = TR % 1;
-    LR = TR - loonies;
+    loonies = TR % LV;
+    LR = TR - LV;
+    LV = 1.0000;
 //-------------------------------
-    Quarters = 2 * 1;
-    QV = 0.25 * 2;
-    QR = LR - QV;
+    Quarters = LR % QV;
+    QV = 0.25 * 100 / 100;
+    QR = LR - QV * 2;
 //-------------------------------
     Dimes = 0;
  // remaining balance/tax balance is 0.0100 (QR)
 //-------------------------------
     Nickels = 0;
 //-------------------------------
-    Pennies = 1;
-    PR = QR - 0.01;
+    Pennies = QR % PV;
+    PV = .0100;
+    PR = QR - PV;
 // -------------------------------
+
+
+// -------------------------------
+// COINS (Including tax):
+    toonies = subtteee % 2;
+    TR = subtteee - toonies;
+// -------------------------------
+    loonies = TR % LV;
+    LR = TR - LV;
+    LV = 1.0000;
+//-------------------------------
+    Quarters = LR % QV;
+    QV = 0.25 * 100 / 100;
+    QR = LR - QV * 2;
+//-------------------------------
+    Dimes = 0;
+ // remaining balance/tax balance is 0.0100 (QR)
+//-------------------------------
+    Nickels = 1;
+    NR = QR - NV;
+    NRR = NR;
+    NV = 0.05 * 100 / 100;
+//-------------------------------
+    Pennies = NRR % PV;
+    PV = .0100;
+    PR = QR - PV * 2;
+// ------------------------------- 
+
+
 
 // WHAT SHIRTS THEY ARE BUYING (PATTY, TOMMY, & SALLY);
     printf("\nPatty's Shirt Size is: %c \n", patSize);
@@ -145,8 +182,14 @@ int main(void)
     printf("\nSales EXCLUDING tax (Sub-tax)\n");
     printf("\nCoin     Qty     Balance\n");
     printf("\n-------     ---     ---------\n");
-    
-    printf("Toonies ");
+    printf("Toonies", toonies, TR);
+    printf("Loonies", loonies, LR);
+    printf("Quarters", Quarters, QR);
+    printf("Nickels", Nickels, NR);
+    printf("Pennies", Pennies, PR);
+
+    printf("Average cost/shirt: %.4lf", (subtte / 100.0) / (numbershirts + numbershirtssal + numbershirtstom));
+
 // ----------------------------------------------------------------------------
 // WIP, put the coin, qty & balance here
 
